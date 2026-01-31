@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Indian Foodie Palette */
+  /* Saffron (Orange) */
+  --primary: 30 100% 60%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Deep Red (Curry/Chili) */
+  --secondary: 0 100% 27%;
+  --secondary-foreground: 0 0% 98%;
+
+  /* Cream/Naan/Rice Backgrounds */
+  --background: 40 33% 98%;
+  --foreground: 20 14% 15%;
+
+  /* Card Colors */
+  --card: 0 0% 100%;
+  --card-foreground: 20 14% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 20 14% 15%;
+
+  /* Accents */
+  --muted: 40 20% 94%;
+  --muted-foreground: 25 10% 45%;
+  --accent: 30 100% 96%;
+  --accent-foreground: 30 100% 40%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 30 20% 90%;
+  --input: 30 20% 90%;
+  --ring: 30 100% 60%;
+  --radius: 1rem;
+
+  /* Typography */
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Playfair Display', serif;
+}
+
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased font-sans selection:bg-primary/20;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    @apply font-bold tracking-tight text-secondary;
+  }
+}
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+}
+
+/* Hide scrollbar for clean card stacks */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
